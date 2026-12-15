@@ -102,6 +102,8 @@ pub fn collect(paths: &[String], opts: &ZipOptions) -> ComponentResult<Vec<ZipIn
     Ok(out)
 }
 
+/// Resolve the archive member name for `path`, honoring junk-path and
+/// symlink options from `opts`.
 pub fn member_name(path: &Path, given: &str, opts: &ZipOptions) -> String {
     let mut name = if opts.junk_paths {
         path.file_name()

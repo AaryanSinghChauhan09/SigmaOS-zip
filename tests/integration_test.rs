@@ -1,11 +1,7 @@
 use sigmaos_zip::*;
-use std::io::Read;
 
 fn le16(b: &[u8], o: usize) -> u16 {
     u16::from_le_bytes(b[o..o + 2].try_into().unwrap())
-}
-fn le32(b: &[u8], o: usize) -> u32 {
-    u32::from_le_bytes(b[o..o + 4].try_into().unwrap())
 }
 
 #[test]

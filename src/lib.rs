@@ -69,7 +69,11 @@ pub struct ZipOptions {
 
 impl Default for ZipOptions {
     fn default() -> Self {
-        Self { level: 6, recurse: false, junk_paths: false }
+        Self {
+            level: 6,
+            recurse: false,
+            junk_paths: false,
+        }
     }
 }
 
@@ -80,13 +84,19 @@ pub fn collect(paths: &[String], opts: &ZipOptions) -> ComponentResult<Vec<ZipIn
         let path = PathBuf::from(p);
         if path.is_dir() {
             if !opts.recurse {
-                return Err(ComponentError::Usage(format!("{p}: is a directory (use -r)")));
+                return Err(ComponentError::Usage(format!(
+                    "{p}: is a directory (use -r)"
+                )));
             }
             collect_dir(&path, "", opts, &mut out)?;
         } else {
             let data = fs::read(&path)?;
             let name = member_name(&path, p, opts);
-            out.push(ZipInput { name, data, is_dir: false });
+            out.push(ZipInput {
+                name,
+                data,
+                is_dir: false,
+            });
         }
     }
     Ok(out)
@@ -94,7 +104,9 @@ pub fn collect(paths: &[String], opts: &ZipOptions) -> ComponentResult<Vec<ZipIn
 
 pub fn member_name(path: &Path, given: &str, opts: &ZipOptions) -> String {
     let mut name = if opts.junk_paths {
-        path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default()
+        path.file_name()
+            .map(|f| f.to_string_lossy().to_string())
+            .unwrap_or_default()
     } else {
         // Prefer the path as given, normalized to forward slashes.
         given.replace('\\', "/")
@@ -109,7 +121,12 @@ pub fn member_name(path: &Path, given: &str, opts: &ZipOptions) -> String {
     name
 }
 
-fn collect_dir(dir: &Path, prefix: &str, opts: &ZipOptions, out: &mut Vec<ZipInput>) -> ComponentResult<()> {
+fn collect_dir(
+    dir: &Path,
+    prefix: &str,
+    opts: &ZipOptions,
+    out: &mut Vec<ZipInput>,
+) -> ComponentResult<()> {
     for entry in fs::read_dir(dir)? {
         let entry = entry?;
         let p = entry.path();
@@ -128,7 +145,11 @@ fn collect_dir(dir: &Path, prefix: &str, opts: &ZipOptions, out: &mut Vec<ZipInp
         } else {
             let data = fs::read(&p)?;
             let name = member_name(&p, &rel, opts);
-            out.push(ZipInput { name, data, is_dir: false });
+            out.push(ZipInput {
+                name,
+                data,
+                is_dir: false,
+            });
         }
     }
     Ok(())
@@ -138,10 +159,8 @@ fn compress(data: &[u8], level: u32) -> Vec<u8> {
     if level == 0 || data.is_empty() {
         return data.to_vec();
     }
-    let mut enc = flate2::write::DeflateEncoder::new(
-        Vec::new(),
-        flate2::Compression::new(level.clamp(1, 9)),
-    );
+    let mut enc =
+        flate2::write::DeflateEncoder::new(Vec::new(), flate2::Compression::new(level.clamp(1, 9)));
     let _ = enc.write_all(data);
     enc.finish().unwrap_or_default()
 }
@@ -153,8 +172,16 @@ pub fn build_archive(inputs: &[ZipInput], opts: &ZipOptions) -> ComponentResult<
     let (mtime, mdate) = dos_time_date();
 
     for input in inputs {
-        let method: u16 = if opts.level == 0 || input.is_dir { 0 } else { 8 };
-        let payload = if method == 8 { compress(&input.data, opts.level) } else { input.data.clone() };
+        let method: u16 = if opts.level == 0 || input.is_dir {
+            0
+        } else {
+            8
+        };
+        let payload = if method == 8 {
+            compress(&input.data, opts.level)
+        } else {
+            input.data.clone()
+        };
         let crc = crc32(&input.data);
         let offset = out.len() as u32;
         let name_bytes = input.name.as_bytes();

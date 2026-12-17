@@ -25,3 +25,7 @@ cargo fmt --check
   directory, EOCD, data descriptors where needed.
 - `-r` recurse directories, `-j` junk paths, `-q` quiet, `-0`..`-9`
   compression levels.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-zip-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.

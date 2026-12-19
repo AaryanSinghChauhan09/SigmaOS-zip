@@ -1,6 +1,6 @@
 ---
 name: sigmaos-zip-maintenance
-description: Maintain SigmaOS-zip (system): zip(1)-compatible ZIP archive creator
+description: "Maintain SigmaOS-zip (system): zip(1)-compatible ZIP archive creator"
 ---
 
 # SigmaOS-zip Maintenance & Parity Skill

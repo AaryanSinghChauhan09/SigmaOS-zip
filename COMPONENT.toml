@@ -8,7 +8,7 @@ description = "zip(1)-compatible ZIP archive creator"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["zip", "sigmaos-zip"]
 depends_on = []
 
 [maturity]

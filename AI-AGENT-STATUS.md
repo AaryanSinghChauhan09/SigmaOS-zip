@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-zip
 - **Description:** zip(1)-compatible ZIP archive creator
-- **Implementation:** Rust crate — 2 source file(s), ~319 LOC
+- **Implementation:** Rust — 3 source file(s), ~431 LOC + 1 shell script(s), ~8 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)

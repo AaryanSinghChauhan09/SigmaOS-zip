@@ -6,7 +6,7 @@ zip(1)-compatible ZIP archive creator
 - **Engine:** zip
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** `zip`, `sigmaos-zip`
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.

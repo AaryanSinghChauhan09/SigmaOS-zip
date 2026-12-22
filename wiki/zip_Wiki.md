@@ -6,7 +6,7 @@ zip(1)-compatible ZIP archive creator
 
 SigmaOS-zip is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** implemented
 
-**Provides:** `component`
+**Provides:** `zip`, `sigmaos-zip`
 
 **Depends on:** (none)
 
